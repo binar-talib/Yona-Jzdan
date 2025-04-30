@@ -4,7 +4,7 @@ import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
 import 'create_transaction_screen.dart';
 import 'manage_categories_screen.dart';
-import 'analytics_screen.dart'; 
+import 'analytics_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   static const routeName = '/home';
@@ -21,7 +21,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: _buildBody(context),
-      floatingActionButton: FloatingActionButton(// Updated icon
+      floatingActionButton: FloatingActionButton(
+        // Updated icon
         onPressed: () {
           Navigator.of(context).pushNamed(CreateTransactionScreen.routeName);
         },
@@ -30,21 +31,14 @@ class _HomeScreenState extends State<HomeScreen> {
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         items: const <BottomNavigationBarItem>[
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
-            icon: Icon(Icons.home), // Updated icon
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.receipt_long),
+            icon: Icon(Icons.analytics),
             label: 'Expenses',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.category),
             label: 'Categories',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
           ),
         ],
         currentIndex: _selectedIndex,
@@ -54,21 +48,21 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
+    setState(() => _selectedIndex = index);
   }
 
   Widget _buildBody(BuildContext context) {
     if (_selectedIndex == 0) {
       return _buildHomeContent(context);
     } else if (_selectedIndex == 1) {
+      //index 1 is expense
       return const AnalyticsScreen();
     } else if (_selectedIndex == 2) {
+      //index 2 is categories
       return const ManageCategoriesScreen();
-    }
-    else{
-        return const Center(child: Text('No Page Selected'));
+    } else {
+      // Added as a fallback
+      return const Center(child: Text('No Page Selected'));
     }
   }
 
@@ -84,30 +78,40 @@ class _HomeScreenState extends State<HomeScreen> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(15.0),
               ),
-              color: Theme.of(context)
-                  .primaryColor, // Use the primary color for the card
+              color:
+                  Theme.of(
+                    context,
+                  ).primaryColor, // Use the primary color for the card
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text('Total Balance',
-                          style: TextStyle(fontSize: 18, color: Colors.white)),
-                      Text(
-                          '\$${transactionProvider.getCurrentMonthBalance().toStringAsFixed(2)}',
-                          style: const TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white)),
-                    ]),
+                  children: [
+                    const Text(
+                      'Total Balance',
+                      style: TextStyle(fontSize: 18, color: Colors.white),
+                    ),
+                    Text(
+                      transactionProvider
+                          .getCurrentMonthBalance()
+                          .toStringAsFixed(2),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             const Padding(
-                padding: EdgeInsets.all(8.0),
-                child: SizedBox(
-                  height: 200, // Placeholder height
-                  child: Center(child: Text('Analytics Bar Chart Placeholder')),
-                )),
+              padding: EdgeInsets.all(8.0),
+              child: SizedBox(
+                height: 200, // Placeholder height
+                child: Center(child: Text('Analytics Bar Chart Placeholder')),
+              ),
+            ),
             Expanded(
               child: ListView.builder(
                 itemCount: transactions.length,
@@ -117,14 +121,17 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: ListTile(
                       title: Text(transaction.title),
                       subtitle: Text(
-                          '${transaction.description} - \$${transaction.amount.toStringAsFixed(2)}'),
+                        // Removed $ here
+                        '${transaction.description} - ${transaction.amount.toStringAsFixed(2)}',
+                      ),
                       trailing: Icon(
                         transaction.type == TransactionType.income
                             ? Icons.arrow_upward
                             : Icons.arrow_downward,
-                        color: transaction.type == TransactionType.income
-                            ? Colors.green
-                            : Colors.red,
+                        color:
+                            transaction.type == TransactionType.income
+                                ? Colors.green
+                                : Colors.red,
                       ),
                     ),
                   );
@@ -136,9 +143,4 @@ class _HomeScreenState extends State<HomeScreen> {
       },
     );
   }
-
-  // This method is no longer needed as AnalyticsScreen is shown directly
-  // Widget _buildAnalyticsContent(BuildContext context) {
-  //   return const AnalyticsScreen();
-  // }
 }

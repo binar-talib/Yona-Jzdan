@@ -6,7 +6,6 @@ import 'screens/create_transaction_screen.dart';
 import 'screens/manage_categories_screen.dart';
 import 'screens/home_screen.dart';
 
-import 'package:google_fonts/google_fonts.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
@@ -32,22 +31,13 @@ class MyApp extends StatelessWidget {
           secondary: const Color(0xFFF39534), // Example orange
           background: Colors.white, // Example white
         ),
+
         useMaterial3: true,
         textTheme: TextTheme(
-          displayLarge: GoogleFonts.inter(
-              fontSize: 30,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF14142B)),
-          displayMedium: GoogleFonts.inter(
-              fontSize: 25,
-              fontWeight: FontWeight.bold,
-              color: const Color(0xFF14142B)),
-          bodyLarge: GoogleFonts.inter(
-              fontSize: 16,
-              color: const Color(0xFF14142B),
-              fontWeight: FontWeight.bold),
-          bodyMedium: GoogleFonts.inter(
-              fontSize: 14, color: const Color(0xFF14142B)),
+            displayLarge: const TextStyle(fontSize: 30, fontWeight: FontWeight.bold, color: Color(0xFF14142B)),
+            displayMedium: const TextStyle(fontSize: 25, fontWeight: FontWeight.bold, color: Color(0xFF14142B)),
+            bodyLarge: const TextStyle(fontSize: 16, color: Color(0xFF14142B), fontWeight: FontWeight.bold),
+            bodyMedium: const TextStyle(fontSize: 14, color: Color(0xFF14142B)),
         ),
         bottomNavigationBarTheme: const BottomNavigationBarThemeData(
           selectedItemColor: Color(0xFF7F3DFF),
