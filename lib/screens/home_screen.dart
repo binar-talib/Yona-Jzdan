@@ -25,10 +25,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Home',
-          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
-        ),
+        centerTitle: true,
+        title: const Text('Yona Jzdan'),
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
