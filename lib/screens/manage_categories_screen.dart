@@ -19,8 +19,10 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
 
   void _addCategory(BuildContext context) {
     if (_formKey.currentState!.validate()) {
-      final transactionProvider =
-          Provider.of<TransactionProvider>(context, listen: false);
+      final transactionProvider = Provider.of<TransactionProvider>(
+        context,
+        listen: false,
+      );
       final category = cat.Category(
         id: const Uuid().v4(),
         name: _categoryNameController.text,
@@ -35,8 +37,10 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
   }
 
   void _deleteCategory(BuildContext context, String categoryId) {
-    final transactionProvider =
-        Provider.of<TransactionProvider>(context, listen: false);
+    final transactionProvider = Provider.of<TransactionProvider>(
+      context,
+      listen: false,
+    );
     transactionProvider.deleteCategory(categoryId);
   }
 
@@ -53,10 +57,7 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
       appBar: AppBar(
         title: const Text(
           'Categories',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -73,15 +74,14 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
               color: Colors.white,
               child: Padding(
                 padding: const EdgeInsets.all(16.0),
-                child: _isAddingCategory
-                    ? _buildCategoryForm()
-                    : _buildAddCategoryButton(),
+                child:
+                    _isAddingCategory
+                        ? _buildCategoryForm()
+                        : _buildAddCategoryButton(),
               ),
             ),
             const SizedBox(height: 20),
-            Expanded(
-              child: _buildCategoriesList(transactionProvider),
-            ),
+            Expanded(child: _buildCategoriesList(transactionProvider)),
           ],
         ),
       ),
@@ -114,10 +114,7 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
             const SizedBox(width: 16),
             const Text(
               'Add New Category',
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -154,7 +151,6 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
           ),
           const SizedBox(height: 16),
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Expanded(
                 child: OutlinedButton(
@@ -199,19 +195,15 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
 
   Widget _buildCategoriesList(TransactionProvider provider) {
     if (provider.categories.isEmpty) {
-      return const Center(
-        child: Text('No categories yet. Add some!'),
-      );
+      return const Center(child: Text('No categories yet. Add some!'));
     }
 
     return Card(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       elevation: 0,
       color: Colors.white,
       child: ListView.separated(
-        padding: EdgeInsets.zero,
+        padding: EdgeInsets.symmetric(vertical: 10),
         itemCount: provider.categories.length,
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
@@ -232,9 +224,7 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
             ),
             title: Text(
               category.name,
-              style: const TextStyle(
-                fontWeight: FontWeight.w500,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w500),
             ),
             trailing: IconButton(
               icon: const Icon(Icons.delete_outline, color: Colors.red),
@@ -259,7 +249,9 @@ class _ManageCategoriesScreenState extends State<ManageCategoriesScreen> {
 
   IconData _getCategoryIcon(String categoryName) {
     final name = categoryName.toLowerCase();
-    if (name.contains('food') || name.contains('grocery') || name.contains('restaurant')) {
+    if (name.contains('food') ||
+        name.contains('grocery') ||
+        name.contains('restaurant')) {
       return Icons.restaurant;
     } else if (name.contains('shopping') || name.contains('cloth')) {
       return Icons.shopping_bag;

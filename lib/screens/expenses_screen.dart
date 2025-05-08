@@ -23,17 +23,9 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
       appBar: AppBar(
         title: const Text(
           'Expenses',
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 20,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
         ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications_none),
-            onPressed: () {},
-          ),
-        ],
+
         backgroundColor: Colors.transparent,
         elevation: 0,
       ),
@@ -49,12 +41,13 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
 
   Widget _buildCalendar(BuildContext context) {
     final currentMonth = DateFormat('MMMM yyyy').format(_selectedDate);
-    final daysInMonth = DateTime(_selectedDate.year, _selectedDate.month + 1, 0).day;
+    final daysInMonth =
+        DateTime(_selectedDate.year, _selectedDate.month + 1, 0).day;
     //final firstDayOfMonth = DateTime(_selectedDate.year, _selectedDate.month, 1).weekday;
-    
+
     // Adjust for Sunday as the first day of week (0-indexed)
     //final firstDayOffset = firstDayOfMonth % 7;
-    
+
     return Column(
       children: [
         Padding(
@@ -103,13 +96,34 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: const [
-              Text('M', style: TextStyle(fontSize: 12, color: Color(0xFF91919F))),
-              Text('T', style: TextStyle(fontSize: 12, color: Color(0xFF91919F))),
-              Text('W', style: TextStyle(fontSize: 12, color: Color(0xFF91919F))),
-              Text('T', style: TextStyle(fontSize: 12, color: Color(0xFF91919F))),
-              Text('F', style: TextStyle(fontSize: 12, color: Color(0xFF91919F))),
-              Text('S', style: TextStyle(fontSize: 12, color: Color(0xFF91919F))),
-              Text('S', style: TextStyle(fontSize: 12, color: Color(0xFF91919F))),
+              Text(
+                'M',
+                style: TextStyle(fontSize: 12, color: Color(0xFF91919F)),
+              ),
+              Text(
+                'T',
+                style: TextStyle(fontSize: 12, color: Color(0xFF91919F)),
+              ),
+              Text(
+                'W',
+                style: TextStyle(fontSize: 12, color: Color(0xFF91919F)),
+              ),
+              Text(
+                'T',
+                style: TextStyle(fontSize: 12, color: Color(0xFF91919F)),
+              ),
+              Text(
+                'F',
+                style: TextStyle(fontSize: 12, color: Color(0xFF91919F)),
+              ),
+              Text(
+                'S',
+                style: TextStyle(fontSize: 12, color: Color(0xFF91919F)),
+              ),
+              Text(
+                'S',
+                style: TextStyle(fontSize: 12, color: Color(0xFF91919F)),
+              ),
             ],
           ),
         ),
@@ -123,7 +137,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
             itemBuilder: (context, index) {
               final day = index + 1;
               final isSelected = day == _selectedDay;
-              
+
               return GestureDetector(
                 onTap: () {
                   setState(() {
@@ -139,7 +153,10 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                   width: 40,
                   margin: const EdgeInsets.symmetric(horizontal: 4),
                   decoration: BoxDecoration(
-                    color: isSelected ? Theme.of(context).colorScheme.secondary : Colors.transparent,
+                    color:
+                        isSelected
+                            ? Theme.of(context).colorScheme.secondary
+                            : Colors.transparent,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   alignment: Alignment.center,
@@ -147,7 +164,8 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                     day.toString(),
                     style: TextStyle(
                       color: isSelected ? Colors.white : Colors.black,
-                      fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                      fontWeight:
+                          isSelected ? FontWeight.bold : FontWeight.normal,
                     ),
                   ),
                 ),
@@ -162,11 +180,13 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
 
   Widget _buildSummaryCards(BuildContext context) {
     final transactionProvider = Provider.of<TransactionProvider>(context);
-    final monthlyTransactions = transactionProvider.getTransactionsByMonth(_selectedDate);
-    
+    final monthlyTransactions = transactionProvider.getTransactionsByMonth(
+      _selectedDate,
+    );
+
     double totalIncome = 0;
     double totalExpense = 0;
-    
+
     for (var transaction in monthlyTransactions) {
       if (transaction.type == TransactionType.income) {
         totalIncome += transaction.amount;
@@ -174,7 +194,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
         totalExpense += transaction.amount;
       }
     }
-    
+
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Row(
@@ -196,7 +216,8 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => TotalExpenseScreen(date: _selectedDate),
+                    builder:
+                        (context) => TotalExpenseScreen(date: _selectedDate),
                   ),
                 );
               },
@@ -225,30 +246,18 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
   ) {
     return Card(
       color: color,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                Icon(
-                  actionIcon,
-                  color: Colors.white,
-                  size: 20,
-                ),
-              ],
+            Text(
+              title,
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w500,
+              ),
             ),
             const SizedBox(height: 12),
             Text(
@@ -259,43 +268,6 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                 fontSize: 24,
               ),
             ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.2),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: const Icon(
-                    Icons.account_balance,
-                    color: Colors.white,
-                    size: 16,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Bank Account',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 12,
-                      ),
-                    ),
-                    Text(
-                      accountNumber,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
           ],
         ),
       ),
@@ -304,9 +276,12 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
 
   Widget _buildExpensesList(BuildContext context) {
     final transactionProvider = Provider.of<TransactionProvider>(context);
-    final transactions = transactionProvider.getTransactionsByMonth(_selectedDate);
-    final expenseTransactions = transactions.where((tx) => tx.type == TransactionType.expense).toList();
-    
+    final transactions = transactionProvider.getTransactionsByMonth(
+      _selectedDate,
+    );
+    final expenseTransactions =
+        transactions.where((tx) => tx.type == TransactionType.expense).toList();
+
     // Group transactions by category
     Map<String, double> categoryTotals = {};
     for (var transaction in expenseTransactions) {
@@ -316,171 +291,185 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
         ifAbsent: () => transaction.amount,
       );
     }
-    
-    final sortedCategories = categoryTotals.entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
-    
+
+    final sortedCategories =
+        categoryTotals.entries.toList()
+          ..sort((a, b) => b.value.compareTo(a.value));
+
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 16.0,
+            ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
                   'Expenses',
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
                 ),
                 TextButton(
                   onPressed: () {},
                   child: const Text(
                     'View All',
-                    style: TextStyle(
-                      color: Color(0xFF7F3DFF),
-                    ),
+                    style: TextStyle(color: Color(0xFF7F3DFF)),
                   ),
                 ),
               ],
             ),
           ),
           Expanded(
-            child: sortedCategories.isEmpty
-                ? const Center(
-                    child: Text('No expense transactions yet.'),
-                  )
-                : ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                    itemCount: sortedCategories.length,
-                    itemBuilder: (context, index) {
-                      final category = sortedCategories[index];
-                      final categoryName = category.key;
-                      final categoryTotal = category.value;
-                      
-                      // Assuming a budget of $3000 for each category for demo
-                      const budget = 3000.0;
-                      final percentage = (categoryTotal / budget * 100).clamp(0, 100);
-                      
-                      return Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ListTile(
-                            contentPadding: EdgeInsets.zero,
-                            leading: Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: index == 0 
-                                  ? const Color(0xFFFD3C4A).withOpacity(0.2) 
-                                  : const Color(0xFF7F3DFF).withOpacity(0.2),
-                                borderRadius: BorderRadius.circular(12),
+            child:
+                sortedCategories.isEmpty
+                    ? const Center(child: Text('No expense transactions yet.'))
+                    : ListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      itemCount: sortedCategories.length,
+                      itemBuilder: (context, index) {
+                        final category = sortedCategories[index];
+                        final categoryName = category.key;
+                        final categoryTotal = category.value;
+
+                        // Assuming a budget of $3000 for each category for demo
+                        const budget = 3000.0;
+                        final percentage = (categoryTotal / budget * 100).clamp(
+                          0,
+                          100,
+                        );
+
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              leading: Container(
+                                width: 48,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  color:
+                                      index == 0
+                                          ? const Color(
+                                            0xFFFD3C4A,
+                                          ).withOpacity(0.2)
+                                          : const Color(
+                                            0xFF7F3DFF,
+                                          ).withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Icon(
+                                  categoryName.toLowerCase().contains('food')
+                                      ? Icons.restaurant
+                                      : Icons.shopping_bag,
+                                  color:
+                                      index == 0
+                                          ? const Color(0xFFFD3C4A)
+                                          : const Color(0xFF7F3DFF),
+                                ),
                               ),
-                              child: Icon(
-                                categoryName.toLowerCase().contains('food') 
-                                  ? Icons.restaurant 
-                                  : Icons.shopping_bag,
-                                color: index == 0 
-                                  ? const Color(0xFFFD3C4A) 
-                                  : const Color(0xFF7F3DFF),
+                              title: Text(
+                                categoryName,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              subtitle: Text(
+                                "Credit Card",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey[600],
+                                ),
+                              ),
+                              trailing: Text(
+                                DateFormat('MMMM, yyyy').format(_selectedDate),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey[600],
+                                ),
                               ),
                             ),
-                            title: Text(
-                              categoryName,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 8.0,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(
+                                    'Total Spend',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                  Text(
+                                    'Total Budget',
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      color: Colors.grey[600],
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            subtitle: Text(
-                              "Credit Card",
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey[600],
-                              ),
-                            ),
-                            trailing: Text(
-                              DateFormat('MMMM, yyyy').format(_selectedDate),
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey[600],
-                              ),
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 8.0),
-                            child: Row(
+                            Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Total Spend',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.grey[600],
+                                  '\$${categoryTotal.toStringAsFixed(2)}',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
                                   ),
                                 ),
                                 Text(
-                                  'Total Budget',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    color: Colors.grey[600],
+                                  '\$${budget.toStringAsFixed(0)}',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                '\$${categoryTotal.toStringAsFixed(2)}',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
+                            const SizedBox(height: 8),
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: LinearProgressIndicator(
+                                value: percentage / 100,
+                                backgroundColor: const Color(0xFFEEE5FF),
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  index == 0
+                                      ? const Color(0xFFFD3C4A)
+                                      : const Color(0xFF7F3DFF),
                                 ),
-                              ),
-                              Text(
-                                '\$${budget.toStringAsFixed(0)}',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: LinearProgressIndicator(
-                              value: percentage / 100,
-                              backgroundColor: const Color(0xFFEEE5FF),
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                index == 0 
-                                  ? const Color(0xFFFD3C4A) 
-                                  : const Color(0xFF7F3DFF),
-                              ),
-                              minHeight: 8,
-                            ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8.0, bottom: 16.0),
-                            child: Text(
-                              '${percentage.toStringAsFixed(1)}%',
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: percentage > 80 
-                                  ? const Color(0xFFFD3C4A) 
-                                  : const Color(0xFF7F3DFF),
+                                minHeight: 8,
                               ),
                             ),
-                          ),
-                          const Divider(),
-                        ],
-                      );
-                    },
-                  ),
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                top: 8.0,
+                                bottom: 16.0,
+                              ),
+                              child: Text(
+                                '${percentage.toStringAsFixed(1)}%',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color:
+                                      percentage > 80
+                                          ? const Color(0xFFFD3C4A)
+                                          : const Color(0xFF7F3DFF),
+                                ),
+                              ),
+                            ),
+                            const Divider(),
+                          ],
+                        );
+                      },
+                    ),
           ),
         ],
       ),

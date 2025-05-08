@@ -6,6 +6,7 @@ import '../models/transaction.dart';
 import '../providers/transaction_provider.dart';
 import 'create_transaction_screen.dart';
 import 'expenses_screen.dart';
+import 'analytics_screen.dart'; // Added import for AnalyticsScreen
 import 'manage_categories_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -23,6 +24,14 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: const Text(
+          'Home',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
       body: _buildBody(context),
       floatingActionButton: FloatingActionButton(
         backgroundColor: Theme.of(context).colorScheme.primary,
@@ -41,9 +50,10 @@ class _HomeScreenState extends State<HomeScreen> {
             IconButton(
               icon: Icon(
                 Icons.home,
-                color: _selectedIndex == 0
-                    ? Theme.of(context).colorScheme.primary
-                    : const Color(0xFF91919F),
+                color:
+                    _selectedIndex == 0
+                        ? Theme.of(context).colorScheme.primary
+                        : const Color(0xFF91919F),
                 size: _selectedIndex == 0 ? 28 : 24,
               ),
               onPressed: () => _onItemTapped(0),
@@ -51,9 +61,10 @@ class _HomeScreenState extends State<HomeScreen> {
             IconButton(
               icon: Icon(
                 Icons.insert_chart_outlined,
-                color: _selectedIndex == 1
-                    ? Theme.of(context).colorScheme.primary
-                    : const Color(0xFF91919F),
+                color:
+                    _selectedIndex == 1
+                        ? Theme.of(context).colorScheme.primary
+                        : const Color(0xFF91919F),
                 size: _selectedIndex == 1 ? 28 : 24,
               ),
               onPressed: () => _onItemTapped(1),
@@ -62,9 +73,10 @@ class _HomeScreenState extends State<HomeScreen> {
             IconButton(
               icon: Icon(
                 Icons.account_balance_wallet_outlined,
-                color: _selectedIndex == 2
-                    ? Theme.of(context).colorScheme.primary
-                    : const Color(0xFF91919F),
+                color:
+                    _selectedIndex == 2
+                        ? Theme.of(context).colorScheme.primary
+                        : const Color(0xFF91919F),
                 size: _selectedIndex == 2 ? 28 : 24,
               ),
               onPressed: () => _onItemTapped(2),
@@ -72,9 +84,10 @@ class _HomeScreenState extends State<HomeScreen> {
             IconButton(
               icon: Icon(
                 Icons.person_outline,
-                color: _selectedIndex == 3
-                    ? Theme.of(context).colorScheme.primary
-                    : const Color(0xFF91919F),
+                color:
+                    _selectedIndex == 3
+                        ? Theme.of(context).colorScheme.primary
+                        : const Color(0xFF91919F),
                 size: _selectedIndex == 3 ? 28 : 24,
               ),
               onPressed: () => _onItemTapped(3),
@@ -86,21 +99,17 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onItemTapped(int index) {
+    // Just update the state to show the appropriate tab content
     setState(() => _selectedIndex = index);
-    if (index == 1) {
-      Navigator.of(context).pushNamed(ExpensesScreen.routeName);
-    } else if (index == 2) {
-      Navigator.of(context).pushNamed(ManageCategoriesScreen.routeName);
-    }
   }
 
   Widget _buildBody(BuildContext context) {
     if (_selectedIndex == 0) {
       return _buildHomeContent(context);
     } else if (_selectedIndex == 1) {
-      return const ExpensesScreen();
+      return const ExpensesScreen(); // Displays within the current screen
     } else if (_selectedIndex == 2) {
-      return const ManageCategoriesScreen();
+      return const ManageCategoriesScreen(); // Displays within the current screen
     } else {
       return const Center(child: Text('Profile Page'));
     }
@@ -114,7 +123,6 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              _buildHeader(context),
               _buildBalanceCard(context, transactionProvider),
               _buildAnalytics(context, transactionProvider),
               _buildTransactionsList(context, transactions),
@@ -125,54 +133,24 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildHeader(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              CircleAvatar(
-                backgroundColor: Theme.of(context).colorScheme.primary,
-                radius: 20,
-                child: const Icon(Icons.person, color: Colors.white),
-              ),
-              const SizedBox(width: 12),
-              const Text(
-                'Home',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-          const Icon(Icons.notifications_none, size: 24),
-        ],
-      ),
-    );
-  }
-
+  // Rest of your code remains the same...
+  // _buildBalanceCard, _buildAnalytics, _buildTransactionsList methods
   Widget _buildBalanceCard(BuildContext context, TransactionProvider provider) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
+
       child: Card(
         color: const Color(0xFF1F2037), // Dark blue/purple color
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         child: Padding(
           padding: const EdgeInsets.all(20.0),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
+              SizedBox(width: double.infinity),
               const Text(
                 'Total Balance',
-                style: TextStyle(
-                  color: Colors.white70,
-                  fontSize: 16,
-                ),
+                style: TextStyle(color: Colors.white70, fontSize: 16),
               ),
               const SizedBox(height: 8),
               Text(
@@ -182,63 +160,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                 ),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    '2644',
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
-                      fontSize: 14,
-                    ),
-                  ),
-                  Text(
-                    '7545',
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
-                      fontSize: 14,
-                    ),
-                  ),
-                  Text(
-                    '3867',
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
-                      fontSize: 14,
-                    ),
-                  ),
-                  Text(
-                    '1965',
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(0.7),
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                children: [
-                  Container(
-                    width: 30,
-                    height: 30,
-                    decoration: const BoxDecoration(
-                      color: Colors.red,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 5),
-                  Container(
-                    width: 30,
-                    height: 30,
-                    decoration: const BoxDecoration(
-                      color: Colors.orange,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ],
               ),
             ],
           ),
@@ -258,10 +179,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               const Text(
                 'Analytics',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               DropdownButton<String>(
                 value: _currentYear,
@@ -272,16 +190,19 @@ class _HomeScreenState extends State<HomeScreen> {
                     });
                   }
                 },
-                items: <String>['2022', '2023', '2024', '2025']
-                    .map<DropdownMenuItem<String>>((String value) {
-                  return DropdownMenuItem<String>(
-                    value: value,
-                    child: Text(value),
-                  );
-                }).toList(),
-                underline: Container(
-                  height: 0,
-                ),
+                items:
+                    <String>[
+                      '2022',
+                      '2023',
+                      '2024',
+                      '2025',
+                    ].map<DropdownMenuItem<String>>((String value) {
+                      return DropdownMenuItem<String>(
+                        value: value,
+                        child: Text(value),
+                      );
+                    }).toList(),
+                underline: Container(height: 0),
                 icon: Icon(
                   Icons.keyboard_arrow_down,
                   color: Theme.of(context).colorScheme.primary,
@@ -296,16 +217,22 @@ class _HomeScreenState extends State<HomeScreen> {
               BarChartData(
                 alignment: BarChartAlignment.spaceAround,
                 maxY: 3000,
-                barTouchData: BarTouchData(
-                  enabled: false,
-                ),
+                barTouchData: BarTouchData(enabled: false),
                 titlesData: FlTitlesData(
                   show: true,
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
                       getTitlesWidget: (double value, TitleMeta meta) {
-                        const titles = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
+                        const titles = [
+                          'Jan',
+                          'Feb',
+                          'Mar',
+                          'Apr',
+                          'May',
+                          'Jun',
+                          'Jul',
+                        ];
                         final int index = value.toInt();
                         if (index >= 0 && index < titles.length) {
                           return Padding(
@@ -325,19 +252,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   leftTitles: const AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: false,
-                    ),
+                    sideTitles: SideTitles(showTitles: false),
                   ),
                   topTitles: const AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: false,
-                    ),
+                    sideTitles: SideTitles(showTitles: false),
                   ),
                   rightTitles: const AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: false,
-                    ),
+                    sideTitles: SideTitles(showTitles: false),
                   ),
                 ),
                 gridData: const FlGridData(show: false),
@@ -450,12 +371,13 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildTransactionsList(BuildContext context, List<Transaction> transactions) {
+  Widget _buildTransactionsList(
+    BuildContext context,
+    List<Transaction> transactions,
+  ) {
     if (transactions.isEmpty) {
       return const Expanded(
-        child: Center(
-          child: Text('No transactions yet. Add some!'),
-        ),
+        child: Center(child: Text('No transactions yet. Add some!')),
       );
     }
 
@@ -470,14 +392,12 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 const Text(
                   'Transactions',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
                 TextButton(
                   onPressed: () {
                     // Navigate to transaction history
+                    Navigator.of(context).pushNamed(AnalyticsScreen.routeName);
                   },
                   child: Text(
                     'View All',
@@ -492,10 +412,13 @@ class _HomeScreenState extends State<HomeScreen> {
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.symmetric(horizontal: 16.0),
-              itemCount: transactions.length > 5 ? 5 : transactions.length, // Show max 5 transactions
+              itemCount:
+                  transactions.length > 5
+                      ? 5
+                      : transactions.length, // Show max 5 transactions
               itemBuilder: (ctx, index) {
                 final transaction = transactions[index];
-                
+
                 // Create brand icon based on transaction title
                 Widget brandIcon;
                 if (transaction.title.toLowerCase().contains('puma')) {
@@ -515,22 +438,24 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: 40,
                     height: 40,
                     decoration: BoxDecoration(
-                      color: transaction.type == TransactionType.expense 
-                        ? Colors.red.withOpacity(0.1) 
-                        : Colors.green.withOpacity(0.1),
+                      color:
+                          transaction.type == TransactionType.expense
+                              ? Colors.red.withOpacity(0.1)
+                              : Colors.green.withOpacity(0.1),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      transaction.type == TransactionType.expense 
-                        ? Icons.shopping_bag 
-                        : Icons.attach_money,
-                      color: transaction.type == TransactionType.expense 
-                        ? Colors.red 
-                        : Colors.green,
+                      transaction.type == TransactionType.expense
+                          ? Icons.shopping_bag
+                          : Icons.attach_money,
+                      color:
+                          transaction.type == TransactionType.expense
+                              ? Colors.red
+                              : Colors.green,
                     ),
                   );
                 }
-                
+
                 return Card(
                   elevation: 0,
                   color: Colors.white,
@@ -555,9 +480,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                               Text(
-                                transaction.type == TransactionType.expense 
-                                  ? 'Bank Account' 
-                                  : 'Credit Card',
+                                transaction.type == TransactionType.expense
+                                    ? 'Bank Account'
+                                    : 'Credit Card',
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.grey[600],
@@ -570,18 +495,21 @@ class _HomeScreenState extends State<HomeScreen> {
                           crossAxisAlignment: CrossAxisAlignment.end,
                           children: [
                             Text(
-                              transaction.type == TransactionType.expense 
-                                ? '-\$${transaction.amount.toStringAsFixed(2)}'
-                                : '+\$${transaction.amount.toStringAsFixed(2)}',
+                              transaction.type == TransactionType.expense
+                                  ? '-\$${transaction.amount.toStringAsFixed(2)}'
+                                  : '+\$${transaction.amount.toStringAsFixed(2)}',
                               style: TextStyle(
                                 fontWeight: FontWeight.bold,
-                                color: transaction.type == TransactionType.expense 
-                                  ? Colors.red 
-                                  : Colors.green,
+                                color:
+                                    transaction.type == TransactionType.expense
+                                        ? Colors.red
+                                        : Colors.green,
                               ),
                             ),
                             Text(
-                              'Fri, 05 April 2022',
+                              DateFormat(
+                                'E, dd MMMM yyyy',
+                              ).format(transaction.date),
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Colors.grey[600],
