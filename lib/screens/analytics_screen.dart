@@ -12,14 +12,13 @@ class AnalyticsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Analytics'),
-      ),
+      appBar: AppBar(title: const Text('Analytics')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Consumer<TransactionProvider>(
-          builder: (context, transactionProvider, child) =>
-              AnalyticsContent(transactionProvider: transactionProvider),
+          builder:
+              (context, transactionProvider, child) =>
+                  AnalyticsContent(transactionProvider: transactionProvider),
         ),
       ),
     );
@@ -46,18 +45,24 @@ class _AnalyticsContentState extends State<AnalyticsContent> {
   Widget build(BuildContext context) {
     List<Transaction> transactions;
     if (_selectedType == 'Daily') {
-      transactions = widget.transactionProvider.getTransactionsByDay(DateTime.now());
+      transactions = widget.transactionProvider.getTransactionsByDay(
+        DateTime.now(),
+      );
     } else if (_selectedType == 'Monthly') {
-      transactions =
-          widget.transactionProvider.getTransactionsByMonth(DateTime.now());
+      transactions = widget.transactionProvider.getTransactionsByMonth(
+        DateTime.now(),
+      );
     } else if (_selectedType == 'Yearly') {
-      transactions =
-          widget.transactionProvider.getTransactionsByYear(DateTime.now());
+      transactions = widget.transactionProvider.getTransactionsByYear(
+        DateTime.now(),
+      );
     } else if (_selectedType == 'All') {
       transactions = widget.transactionProvider.transactions;
     } else {
-      transactions =
-          widget.transactionProvider.getTransactionsByDateRange(_startDate, _endDate);
+      transactions = widget.transactionProvider.getTransactionsByDateRange(
+        _startDate,
+        _endDate,
+      );
     }
 
     final categories = widget.transactionProvider.categories;
@@ -70,46 +75,66 @@ class _AnalyticsContentState extends State<AnalyticsContent> {
             DropdownButton<String>(
               value: _selectedType,
               onChanged: (String? newValue) {
-                if (newValue != null) { // Keep null check for safety
+                if (newValue != null) {
+                  // Keep null check for safety
                   setState(() {
                     _selectedType = newValue;
-                    _selectedCategory = null; // Reset category when type changes
+                    _selectedCategory =
+                        null; // Reset category when type changes
                     _titles = []; // Reset titles when type changes
                   });
                 }
               },
-              items: <String>['Daily', 'Monthly', 'Yearly', 'Date Range', "All"]
-                  .map<DropdownMenuItem<String>>((String value) {
-                return DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(value),
-                );
-              }).toList(),
+              items:
+                  <String>[
+                    'Daily',
+                    'Monthly',
+                    'Yearly',
+                    'Date Range',
+                    "All",
+                  ].map<DropdownMenuItem<String>>((String value) {
+                    return DropdownMenuItem<String>(
+                      value: value,
+                      child: Text(value),
+                    );
+                  }).toList(),
             ),
             if (_selectedType == 'All' && categories.isNotEmpty)
-             DropdownButton<cat.Category?>(
+              DropdownButton<cat.Category?>(
                 value: _selectedCategory,
                 hint: const Text('Select Category'),
                 onChanged: (cat.Category? newValue) {
                   setState(() {
                     _selectedCategory = newValue;
                     if (newValue != null) {
-                       _titles = transactions
-                            .where((tx) => tx.category == newValue.name)
-                            .map((tx) => tx.title) // Removed redundant !
-                            .toList();
+                      _titles =
+                          transactions
+                              .where((tx) => tx.category == newValue.name)
+                              .map((tx) => tx.title) // Removed redundant !
+                              .toList();
                     } else {
                       _titles = [];
                     }
                   });
                 },
-                items: [const DropdownMenuItem<cat.Category?>(value: null, child: Text('All Categories'))]
-                      .followedBy(categories.map<DropdownMenuItem<cat.Category?>>((cat.Category category) {
-                  return DropdownMenuItem<cat.Category?>(
-                    value: category,
-                    child: Text(category.name),
-                  );
-                })).toList(),
+                items:
+                    [
+                          const DropdownMenuItem<cat.Category?>(
+                            value: null,
+                            child: Text('All Categories'),
+                          ),
+                        ]
+                        .followedBy(
+                          categories.map<DropdownMenuItem<cat.Category?>>((
+                            cat.Category category,
+                          ) {
+                            return DropdownMenuItem<cat.Category?>(
+                              value: category,
+                              child: Text(category.name),
+                            );
+                          }),
+                        )
+                        .toList(),
               ),
           ],
         ),
@@ -132,7 +157,8 @@ class _AnalyticsContentState extends State<AnalyticsContent> {
                   }
                 },
                 child: Text(
-                    'Start Date: ${_startDate.toLocal().toString().split(' ')[0]}'),
+                  'Start Date: ${_startDate.toLocal().toString().split(' ')[0]}',
+                ),
               ),
               ElevatedButton(
                 onPressed: () async {
@@ -149,29 +175,29 @@ class _AnalyticsContentState extends State<AnalyticsContent> {
                   }
                 },
                 child: Text(
-                    'End Date: ${_endDate.toLocal().toString().split(' ')[0]}'),
+                  'End Date: ${_endDate.toLocal().toString().split(' ')[0]}',
+                ),
               ),
             ],
           ),
         Expanded(
-          child: transactions.isNotEmpty
-              ? PieChart(
-                  PieChartData(
-                    sections: _generatePieSections(transactions),
-                    sectionsSpace: 2,
-                    centerSpaceRadius: 40,
-                  ),
-                )
-              : const Center(child: Text("No transactions in this period")),
+          child:
+              transactions.isNotEmpty
+                  ? PieChart(
+                    PieChartData(
+                      sections: _generatePieSections(transactions),
+                      sectionsSpace: 2,
+                      centerSpaceRadius: 40,
+                    ),
+                  )
+                  : const Center(child: Text("No transactions in this period")),
         ),
         if (_selectedCategory != null && _titles.isNotEmpty)
           Expanded(
             child: ListView.builder(
               itemCount: _titles.length,
               itemBuilder: (context, index) {
-                return ListTile(
-                  title: Text(_titles[index]),
-                );
+                return ListTile(title: Text(_titles[index]));
               },
             ),
           )
@@ -185,20 +211,36 @@ class _AnalyticsContentState extends State<AnalyticsContent> {
   }
 
   List<PieChartSectionData> _generatePieSections(
-      List<Transaction> transactions) {
+    List<Transaction> transactions,
+  ) {
     Map<String, double> categoryTotals = {};
 
     // Calculate totals only for expense transactions for the pie chart
-    final expenseTransactions = transactions.where((tx) => tx.type == TransactionType.expense);
+    final expenseTransactions = transactions.where(
+      (tx) => tx.type == TransactionType.expense,
+    );
 
     for (var transaction in expenseTransactions) {
-        categoryTotals.update(
-          transaction.category,
-          (value) => value + transaction.amount,
-          ifAbsent: () => transaction.amount,
-        );
+      categoryTotals.update(
+        transaction.category,
+        (value) => value + transaction.amount,
+        ifAbsent: () => transaction.amount,
+      );
     }
 
+    // Create a separate section for income if needed
+    final incomeTransactions = transactions.where(
+      (tx) => tx.type == TransactionType.income,
+    );
+    double totalIncome = 0;
+    for (var transaction in incomeTransactions) {
+      totalIncome += transaction.amount;
+    }
+
+    // Add income as a separate category if there are income transactions
+    if (totalIncome > 0) {
+      categoryTotals['Income'] = totalIncome;
+    }
 
     // Define a list of colors (add more if you have many categories)
     final List<Color> colors = [
@@ -214,7 +256,9 @@ class _AnalyticsContentState extends State<AnalyticsContent> {
     int colorIndex = 0;
 
     // Filter out zero totals before mapping
-    final positiveTotals = categoryTotals.entries.where((entry) => entry.value > 0);
+    final positiveTotals = categoryTotals.entries.where(
+      (entry) => entry.value > 0,
+    );
 
     return positiveTotals.map((entry) {
       final color = colors[colorIndex % colors.length];
@@ -222,14 +266,14 @@ class _AnalyticsContentState extends State<AnalyticsContent> {
       return PieChartSectionData(
         color: color,
         value: entry.value,
-        // Corrected title string literal using 
         title: '${entry.key} ${entry.value.toStringAsFixed(2)}',
         radius: 80, // Adjust radius as needed
         titleStyle: const TextStyle(
           fontSize: 12,
           fontWeight: FontWeight.bold,
           color: Colors.white,
-           shadows: [ // Add shadow for better readability
+          shadows: [
+            // Add shadow for better readability
             Shadow(
               offset: Offset(1.0, 1.0),
               blurRadius: 2.0,
@@ -237,7 +281,8 @@ class _AnalyticsContentState extends State<AnalyticsContent> {
             ),
           ],
         ),
-         titlePositionPercentageOffset: 0.6, // Adjust position of text inside slice
+        titlePositionPercentageOffset:
+            0.6, // Adjust position of text inside slice
       );
     }).toList();
   }

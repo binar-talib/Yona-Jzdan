@@ -56,18 +56,25 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
       final transactionProvider =
           Provider.of<TransactionProvider>(context, listen: false);
 
-      if (_selectedCategory != null) {
-         final transaction = trans.Transaction(
+      // For income transactions, we don't require a category
+      if (_selectedType == trans.TransactionType.income || _selectedCategory != null) {
+        final transaction = trans.Transaction(
           id: const Uuid().v4(),
           title: _titleController.text,
           amount: double.parse(_amountController.text),
           date: _selectedDate,
-          category: _selectedCategory!.name,
+          // Use a default category name for income or the selected category for expenses
+          category: _selectedType == trans.TransactionType.income ? 'Income' : _selectedCategory!.name,
           type: _selectedType,
           description: _descriptionController.text,
         );
         transactionProvider.addTransaction(transaction);
         Navigator.pop(context);
+      } else {
+        // Show an error message if no category is selected for expenses
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please select a category for expenses')),
+        );
       }
     }
   }
@@ -124,6 +131,8 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
             onTap: () {
               setState(() {
                 _selectedType = trans.TransactionType.income;
+                // Reset the selected category when switching to income
+                _selectedCategory = null;
               });
             },
             child: Container(
@@ -305,8 +314,13 @@ class _CreateTransactionScreenState extends State<CreateTransactionScreen> {
             ),
             const Divider(),
             _buildDateField(),
-            const Divider(),
-            _buildCategoryDropdown(provider),
+            
+            // Only show category selection for expenses
+            if (_selectedType == trans.TransactionType.expense) ...[
+              const Divider(),
+              _buildCategoryDropdown(provider),
+            ],
+            
             const SizedBox(height: 32),
             ElevatedButton(
               onPressed: () => _saveTransaction(context),

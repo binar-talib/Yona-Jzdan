@@ -1,11 +1,10 @@
-
 class Transaction {
   final String id;
   final String title;
   final double amount;
   final String description;
   final DateTime date;
-  final String category;
+  final String category;  // Will be 'Income' for income transactions
   final TransactionType type;
   
   Transaction({

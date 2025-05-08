@@ -419,7 +419,7 @@ class _HomeScreenState extends State<HomeScreen> {
               itemBuilder: (ctx, index) {
                 final transaction = transactions[index];
 
-                // Create brand icon based on transaction title
+                // Create brand icon based on transaction title or type
                 Widget brandIcon;
                 if (transaction.title.toLowerCase().contains('puma')) {
                   brandIcon = Image.network(
@@ -456,6 +456,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 }
 
+                // For income transactions, show a different subtitle
+                final subtitle =
+                    transaction.type == TransactionType.income
+                        ? "Income"
+                        : transaction.category;
+
                 return Card(
                   elevation: 0,
                   color: Colors.white,
@@ -480,9 +486,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                               ),
                               Text(
-                                transaction.type == TransactionType.expense
-                                    ? 'Bank Account'
-                                    : 'Credit Card',
+                                subtitle,
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.grey[600],
